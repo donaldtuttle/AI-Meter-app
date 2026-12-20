@@ -30,11 +30,13 @@ Can the words stay exactly the same while the charts change? Turning off memory 
 Open **Recall comparison → Batch**. Keep the synthetic sequence, seeds 0 through 255 and the cutoff at step 118. Choose a primary outcome before running. The comparison pairs each seed with itself and holds the tokens and probabilities fixed.
 
 - **Coherence (ρ)** measures internal state-input alignment and steering. Injecting a vector changes part of what this score measures. An increase alone cannot establish useful memory or a correct answer.
-- **External prediction error** measures how far the incoming observer state is from the next raw 12D input before recall, noise or updating. Lower is better. This measures tracking of the encoded input. It does not score the model's text.
+- **Input-tracking error (identity forecast)** measures the distance between the entering observer state and the raw 12D input before noise, recall or updates. Lower means closer tracking. Even a shorter state vector can reduce this distance. A separate task with a known answer is needed to test whether memory helps.
 
-The table compares recall on, recall off and six controls matched to the reference injection length at every step. Compare stored summaries with the running average and state echo. On the demo, both store-free directions come close to the coherence of normal recall. Turning recall off reduces coherence and lowers external error in all 256 seed pairs. These results concern one sequence and cutoff.
+Compare Recall ON with OFF and six controls matched to the ON injection length at each step. On this sequence, the running average and state echo come close to the coherence of ordinary recall. Turning recall off lowers both coherence and tracking error in all 256 seed pairs. An unrelated fixed direction produces a similar drop. The experiment does not establish a benefit for predicting text.
 
-[Benchmark methods and replay instructions](https://github.com/donaldtuttle/state-dynamics-engine/tree/8d907d18d03b3454172431f10e7050994970cf16/apps/simulator/batch) · [Mobile screenshot](docs/phase-1/recall-controls-390x844.png) · [Desktop screenshot](docs/phase-1/recall-controls-1440x950.png)
+The results header counts included and excluded seeds. Expand the exclusions to inspect a failed baseline. Batch 1.1.1 keeps the JSON and CSV keys `prediction` and `deltaPrediction` where used. Reopen older manifests with the [original 1.1.0 Recall page](https://github.com/donaldtuttle/AI-Meter-app/blob/0c4910e0c283c12c1ac7fa6db3eafcc59fc3c3d5/recall.html).
+
+[Benchmark methods and replay instructions](https://github.com/donaldtuttle/state-dynamics-engine/tree/073a472cd6ebee22097e931007869982c84a1706/apps/simulator/batch) · [Mobile screenshot](docs/phase-1/recall-controls-390x844.png) · [Desktop screenshot](docs/phase-1/recall-controls-1440x950.png)
 
 ## Reading the charts
 
@@ -71,6 +73,6 @@ Download [index.html](https://github.com/donaldtuttle/AI-Meter-app/raw/refs/head
 
 ## Source and maintenance
 
-The standalone repository is extracted from the public R12-app Meter at [4f51131](https://github.com/donaldtuttle/R12-app/tree/4f51131ab3763227cc3b34d3d8b5d75771a92e89/meter). The original observer is unchanged. The Recall page embeds the verified Batch module. Run `tools/attach-batch.py` with the pinned module and commit from the [browser workflow](.github/workflows/research-suite.yml). Add `--check` to verify the module and script policy. Regenerate the legacy pages and suite using the R12-app builder. The recorder stays at R12-app, with a single canonical download.
+The standalone repository is extracted from the public R12-app Meter at [4f51131](https://github.com/donaldtuttle/R12-app/tree/4f51131ab3763227cc3b34d3d8b5d75771a92e89/meter). The original observer is unchanged. The Recall page embeds the verified Batch module. Run `tools/attach-batch.py` with the pinned module and commit from the [browser workflow](.github/workflows/research-suite.yml). Add `--check` to verify the module and script policy. Regenerate the legacy pages and suite using the R12-app builder. The recorder stays at R12-app, with a single canonical download. The browser workflow runs for pull requests and pushes to main. It compares the native v1 code to the pinned reference digest and permits only the input substitution in each token adapter.
 
 See [LICENSE](LICENSE), [NOTICE](NOTICE) and embedded notices. The observer is an experimental simulation, not a measurement of model correctness or hidden reasoning. Only synthetic examples are included.
