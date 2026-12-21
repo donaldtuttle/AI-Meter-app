@@ -38,6 +38,8 @@ The results header counts included and excluded seeds. Expand the exclusions to 
 
 [Benchmark methods and replay instructions](https://github.com/donaldtuttle/state-dynamics-engine/tree/073a472cd6ebee22097e931007869982c84a1706/apps/simulator/batch) · [Mobile screenshot](docs/phase-1/recall-controls-390x844.png) · [Desktop screenshot](docs/phase-1/recall-controls-1440x950.png)
 
+**Did recall help on an independent task?** The [seven MEMORY-FORECAST studies](https://github.com/donaldtuttle/R12-app/tree/main/docs/memory-forecast) tested the R¹² v1 adapter with synthetic inputs. Feedback changed the state, but recall showed no practical forecasting advantage in the first two tasks. The [exploratory analysis](https://github.com/donaldtuttle/R12-app/tree/main/docs/memory-forecast/exploratory) compares saved summaries with the state that selected one. These tests do not score a language model's answers.
+
 ## Reading the charts
 
 - **Coherence (ρ)** combines how closely the state lines up with the input, how strong the input and changes are, and the previous score.
